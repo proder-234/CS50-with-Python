@@ -1,14 +1,11 @@
-
 def convert(text):
-    if ':)' in text:
-        text = text.replace(':)', '🙂')
-    if ':(' in text:
-        text = text.replace(':(', '😐')
+    text = text.replace(':)', '🙂')
+    text = text.replace(':(', '🙁')
     return text
 
 def main():
-    face= input()
-    face=convert(face)
+    face = input()
+    face = convert(face)
     print(face)
 
 main()
