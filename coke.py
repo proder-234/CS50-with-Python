@@ -8,4 +8,4 @@ while cash < amount:
     print("Amount Due:", amount)
     cash = int(input("Insert coin: "))
 
-print("Change owed:", cash - amount)
+print("Change Owed:", cash - amount)
