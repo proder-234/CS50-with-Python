@@ -27,7 +27,7 @@ while True:
 
         else:
             if ',' not in date:
-                break
+                continue
 
             month, day, year = date.split(' ')
             month = month.capitalize()
