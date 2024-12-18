@@ -13,5 +13,5 @@ while True:
         break
 
 for item in sorted(grocery.keys()):
-    print(f"{grocery[item]} {item}")
+    print(f"\n{grocery[item]} {item}")
 
