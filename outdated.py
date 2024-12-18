@@ -26,6 +26,9 @@ while True:
                 continue
 
         else:
+            if ',' not in date:
+                break
+
             month, day, year = date.split(' ')
             month = month.capitalize()
             day = int(day.rstrip(','))
@@ -38,8 +41,9 @@ while True:
             if day < 1 or day > 31:
                 continue
 
+        print(f"{year}-{month_num:02}-{day:02}")
         break
+
     except ValueError:
         continue
 
-print(f"{year}-{month_num:02}-{day:02}")
