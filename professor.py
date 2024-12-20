@@ -19,8 +19,8 @@ def get_level():
 def generate_integer(level):
     score = 0
     for _ in range(10):
-        first_integer = random.randint(1, level * 10)
-        second_integer = random.randint(1, level * 10)
+        first_integer = random.randint((level-1)*10, level * 10 -1)
+        second_integer = random.randint((level-1)*10, level * 10 -1)
         problem = first_integer + second_integer
 
         attempts = 0
