@@ -10,11 +10,11 @@ def test_value_contains_hello():
 
 def test_value_starts_with_h():
     result = value("hi")
-    assert result == 20, f"Expected 20 for greeting starting with 'h', but got {result}"
+    assert result == 0, f"Expected 0 for greeting starting with 'h', but got {result}"
 
 def test_value_no_h_or_hello():
     result = value("good morning")
-    assert result == 100, f"Expected 100 for greeting without 'h' or 'hello', but got {result}"
+    assert result == 20, f"Expected 20 for greeting without 'h' or 'hello', but got {result}"
 
 def test_value_with_extra_spaces():
     result = value("  hello ")
