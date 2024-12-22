@@ -26,17 +26,14 @@ def test_value_uppercase_h():
     result = value("Hey there")
     assert result == 20, f"Expected 20 for greeting starting with 'H', but got {result}"
 
-# Test case 7: Greeting without 'hello' or starting with 'h' (different starting letter)
 def test_value_different_start():
     result = value("good day")
     assert result == 100, f"Expected 100 for greeting starting with a letter other than 'h', but got {result}"
 
-# Test case 8: Empty greeting
 def test_value_empty():
     result = value("")
     assert result == 100, f"Expected 100 for an empty greeting, but got {result}"
 
-# Test case 9: Greeting with only 'h' in lowercase (edge case)
 def test_value_single_h():
     result = value("h")
     assert result == 20, f"Expected 20 for 'h', but got {result}"
