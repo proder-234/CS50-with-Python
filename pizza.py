@@ -17,7 +17,8 @@ try:
         header = next(csv.reader(file))
         data = [row for row in csv.reader(file)]
 
-        table = tabulate(data, header, tablefmt="pretty")
+        table = tabulate(data, header, tablefmt="grid")
+
         print(table)
 
 except FileNotFoundError:
