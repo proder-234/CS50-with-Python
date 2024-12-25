@@ -1,5 +1,4 @@
 import sys
-from tabulate import tabulate
 import csv
 
 try:
@@ -14,20 +13,23 @@ try:
     file_name = sys.argv[1]
     file2_name = sys.argv[2]
 
+    new_data=[]
+
     with open(file_name, "r") as file:
         reader = csv.reader(file)
         header = next(reader)
         data = [row for row in reader]
 
         for row in data:
-            parts = row[0].split(", ")
-            row[0] = f"{parts[1]}, {parts[0]}"
-
+            if ',' in row[0]:
+                parts = row[0].split(", ")
+                row[0] = f"{parts[1]}, {parts[0]}"
+        new_data= sorted(data)
 
     with open(file2_name, "w", newline="") as file:
-            writer = csv.writer(file)
-            writer.writerow(header)
-            writer.writerows(data)
+        writer = csv.writer(file)
+        writer.writerow(header)
+        writer.writerows(new_data)
 
 except FileNotFoundError:
     sys.exit(f"Could not read {sys.argv[1]}")
