@@ -12,6 +12,7 @@ try:
     output_file = sys.argv[2].lower()
 
     valid_extensions = ('.jpg', '.jpeg', '.png')
+
     if not input_file.endswith(valid_extensions):
         sys.exit("Invalid input")
     elif not output_file.endswith(valid_extensions):
