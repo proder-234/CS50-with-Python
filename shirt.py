@@ -1,5 +1,5 @@
 import sys
-from PIL import Image
+from PIL import Image, ImageOps
 
 try:
     if len(sys.argv) < 3:
@@ -22,14 +22,11 @@ try:
 
     base_image = Image.open(input_file)
     shirt = Image.open("shirt.png")
+    size= shirt.size
+    photo=ImageOps.fit(base_image, size)
 
-    base_width, base_height = base_image.size
-
-    shirt = shirt.resize((base_width, base_height))
-
-    base_image.paste(shirt,(0,0), shirt)
-
-    base_image.save(output_file)
+    photo.paste(shirt,shirt)
+    photo.save(output_file)
 
 except FileNotFoundError:
     sys.exit(f"Input does not exist")
