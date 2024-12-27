@@ -25,5 +25,3 @@ def test_valid_ips():
     assert validate("192.168.0.-1") == False
     assert validate(".192.168.0.1") == False
 
-if __name__ == "__main__":
-    pytest.main()
