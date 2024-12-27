@@ -1,11 +1,11 @@
 import re
 
 def main():
-    validate(input("IPv4 Address: "))
+    print(validate(input("IPv4 Address: ")))
 
 def validate(ip):
     try:
-        pattern= r"^(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])\.(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])\.(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])\.(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])$"
+        pattern= r"^(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\.(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\.(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\.(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])$"
 
         if re.match(pattern, ip):
             return True
@@ -13,7 +13,7 @@ def validate(ip):
         else:
             return False
 
-    except TypeError:
+    except (TypeError, ValueError):
         return False
 
 
