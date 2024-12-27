@@ -1,5 +1,5 @@
 import pytest
-from numb3rs import validate  # Assuming validate function is in numb3rs.py
+from numb3rs import validate   
 
 def test_valid_ips():
     assert validate("192.168.0.1") == True
