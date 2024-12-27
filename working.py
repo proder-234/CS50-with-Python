@@ -6,7 +6,7 @@ def main():
 def convert(s):
     s = s.strip()
 
-    matches = re.search(r'\s*(2[0-3]|1[0-9]|[0-9]):?([0-5][0-9])?\s*(AM|PM)\s*to\s*(2[0-3]|1[0-9]|[0-9]):?([0-5][0-9])?\s*(AM|PM)\s*', s)
+    matches = re.search(r'\s*(2[0-3]|1[0-9]|[0-9]):?([0-5][0-9])?\s+(AM|PM)\s*to\s*(2[0-3]|1[0-9]|[0-9]):?([0-5][0-9])?\s+(AM|PM)\s*', s)
 
     if matches:
         hour1, minute1, period1 = matches.group(1), matches.group(2), matches.group(3)
@@ -19,7 +19,7 @@ def convert(s):
         minute2 = minute2 if minute2 else "00"
 
         return f"{hours1}:{minute1} to {hours2}:{minute2}"
-    
+
     raise ValueError("ValueError")
 
 
