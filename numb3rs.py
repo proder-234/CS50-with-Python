@@ -13,7 +13,7 @@ def validate(ip):
         else:
             return False
 
-    except (TypeError, ValueError):
+    except TypeError:
         return False
 
 
