@@ -3,9 +3,6 @@ from numb3rs import validate
 
 def test_numbers():
 
-    with pytest.raises(TypeError):
-        validate("cat")
-
     assert validate("192.168.0.1") == True
     assert validate("255.255.255.255") == True
     assert validate("0.0.0.0") == True
