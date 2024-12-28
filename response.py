@@ -1,8 +1,9 @@
-import re
+import validators
 
 email = input("What's your email address? ")
 
-if (match := re.search(r'^[a-zA-Z0-9.!#$%&\'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$', email)):
+if (match := validators.email(email)):
     print("Valid")
+    
 else:
     print("Invalid")
