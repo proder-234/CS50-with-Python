@@ -2,7 +2,7 @@ from seasons import seasons
 
 def test_seasons():
     try:
-        assert seasons("January 1 2000") == "Invalid date"  
+        assert seasons("January 1 2000") == "Invalid date"
     except ValueError as e:
         assert str(e) == "Invalid date"
 
@@ -15,5 +15,3 @@ def test_seasons():
         assert seasons("2022-30-12") == "Invalid date"
     except ValueError as e:
         assert str(e) == "Invalid date"
-
-
